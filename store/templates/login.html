@@ -1,0 +1,389 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Luxury Watch Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #162b20 0%, #1d503a 50%, #0f2419 100%);
+            color: #faf5ee;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at center, rgba(250, 245, 238, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* NEW: Home Icon - Top Right */
+        .home-icon {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 9999;
+            width: 50px;
+            height: 50px;
+            background: rgba(250, 245, 238, 0.15);
+            border: 2px solid #faf5ee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #faf5ee;
+            font-size: 22px;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .home-icon:hover {
+            background: #faf5ee;
+            color: #1d503a;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 30px rgba(250, 245, 238, 0.5);
+        }
+
+        .main-content {
+            max-width: 600px;
+            width: 100%;
+            z-index: 1;
+            position: relative;
+        }
+
+        .auth-card {
+            background: #ffffff;
+            padding: 60px 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            border: 4px solid #faf5ee;
+            transition: all 0.6s ease;
+        }
+
+        .auth-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(250, 245, 238, 0.3);
+        }
+
+        .auth-card h2 {
+            font-size: 40px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #1d503a;
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        .messages {
+            margin: 20px 0 30px;
+            text-align: center;
+        }
+
+        .message {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(29, 180, 58, 0.9);
+            color: white;
+            padding: 16px 30px;
+            border-radius: 20px;
+            font-size: 17px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            margin-bottom: 12px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .message.error {
+            background: #e74c3c;
+        }
+
+        .message i {
+            font-size: 24px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .field-wrapper {
+            position: relative;
+            width: 100%;
+            height: 60px;
+            margin-top: 35px;
+        }
+
+        .field-wrapper input {
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 18px;
+            color: #1d503a;
+            font-weight: 500;
+            border-bottom: 3px solid #1d503a;
+            padding-right: 30px;
+            transition: all 0.5s ease;
+        }
+
+        .field-wrapper input:focus,
+        .field-wrapper input:valid {
+            border-bottom: 3px solid #1d503a;
+            transform: scale(1.02);
+        }
+
+        .field-wrapper input:invalid:focus {
+            border-bottom: 3px solid #e74c3c;
+        }
+
+        .field-wrapper label {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: #1d503a;
+            transition: all 0.5s ease;
+            pointer-events: none;
+        }
+
+        .field-wrapper input:focus~label,
+        .field-wrapper input:valid~label {
+            top: -12px;
+            font-size: 14px;
+            color: #1d503a;
+            background: #ffffff;
+            padding: 0 12px;
+        }
+
+        .field-wrapper i {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            font-size: 22px;
+            transform: translateY(-50%);
+            color: #1d503a;
+            transition: color 0.5s ease;
+        }
+
+        .submit-button {
+            position: relative;
+            width: 100%;
+            height: 60px;
+            background: transparent;
+            border: 3px solid #1d503a;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: 600;
+            color: #1d503a;
+            overflow: hidden;
+            margin-top: 50px;
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 8px 30px rgba(29, 80, 58, 0.3);
+        }
+
+        .submit-button span {
+            position: relative;
+            z-index: 3;
+        }
+
+        .submit-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(250, 245, 238, 0.6) 0%, transparent 60%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.9s ease, height 0.9s ease;
+            z-index: 1;
+            opacity: 0;
+        }
+
+        .submit-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(250, 245, 238, 0.5), transparent);
+            transform: skewX(-25deg);
+            transition: left 1.2s ease;
+            z-index: 2;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-12px) scale(1.08);
+            border-color: #faf5ee;
+            box-shadow:
+                0 0 60px rgba(250, 245, 238, 0.8),
+                0 0 100px rgba(250, 245, 238, 0.4),
+                0 0 140px rgba(250, 245, 238, 0.2);
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        .submit-button:hover::before {
+            width: 500px;
+            height: 500px;
+            opacity: 1;
+        }
+
+        .submit-button:hover::after {
+            left: 150%;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 60px rgba(250, 245, 238, 0.8), 0 0 100px rgba(250, 245, 238, 0.4); }
+            100% { box-shadow: 0 0 80px rgba(250, 245, 238, 1), 0 0 140px rgba(250, 245, 238, 0.6); }
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin: 15px 0 40px 0;
+        }
+
+        .forgot-password a {
+            color: #1d503a;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.4s ease;
+        }
+
+        .forgot-password a:hover {
+            color: #000000;
+            text-decoration: underline;
+        }
+
+        .switch-link {
+            font-size: 16px;
+            text-align: center;
+            margin: 40px 0 15px;
+            color: #1d503a;
+        }
+
+        .switch-link a {
+            text-decoration: none;
+            color: #1d503a;
+            font-weight: 600;
+            transition: 0.4s;
+        }
+
+        .switch-link a:hover {
+            text-decoration: underline;
+            color: #000000;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 15px;
+            color: #faf5ee;
+            opacity: 0.9;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 50px 30px;
+            }
+            .auth-card h2 {
+                font-size: 34px;
+            }
+            .forgot-password {
+                text-align: center;
+                margin: 20px 0 35px 0;
+            }
+            .home-icon {
+                top: 15px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Home Icon - Top Right -->
+    <a href="{% url 'home' %}" class="home-icon" title="Back to Home">
+        <i class="fas fa-home"></i>
+    </a>
+
+    <div class="main-content">
+        <div class="auth-card">
+            <h2>Sign In</h2>
+
+            <!-- Success/Error Messages with Icons -->
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="message {% if message.tags == 'error' %}error{% endif %}">
+                            <i class="fas {% if message.tags == 'error' %}fa-exclamation-circle{% else %}fa-check-circle{% endif %}"></i>
+                            <span>{{ message }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="field-wrapper">
+                    <input type="email" name="username" required autocomplete="email">
+                    <label>Email Address</label>
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="field-wrapper">
+                    <input type="password" name="password" required>
+                    <label>Password</label>
+                    <i class="fas fa-lock"></i>
+                </div>
+
+                <!-- Forgot Password -->
+                <div class="forgot-password">
+                    <a href="{% url 'forgot_password' %}">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="submit-button">
+                    <span>Sign In</span>
+                </button>
+            </form>
+
+            <div class="switch-link">
+                Don't have an account? <a href="{% url 'register' %}">Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 Luxury Watch Store. All Rights Reserved.</p>
+        <p>Made with passion for timeless elegance</p>
+    </div>
+</body>
+</html>

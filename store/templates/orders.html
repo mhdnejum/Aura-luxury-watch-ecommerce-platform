@@ -1,0 +1,191 @@
+<!-- store/templates/store/orders.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - Luxury Watch Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #162b20 0%, #1d503a 50%, #0f2419 100%);
+            color: #faf5ee;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at center, rgba(250, 245, 238, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 0 20px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .page-title {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 60px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            color: #faf5ee;
+            text-transform: uppercase;
+        }
+
+        .page-title:hover {
+            text-shadow: 0 0 30px rgba(250, 245, 238, 0.6);
+        }
+
+        .orders-card {
+            background: rgba(29, 80, 58, 0.8);
+            border: 4px solid rgba(250, 245, 238, 0.3);
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            transition: all 0.6s ease;
+        }
+
+        .orders-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(250, 245, 238, 0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 15px;
+        }
+
+        th {
+            font-size: 20px;
+            font-weight: 500;
+            color: #faf5ee;
+            padding: 15px 20px;
+            text-align: left;
+            letter-spacing: 1px;
+        }
+
+        td {
+            background: rgba(250, 245, 238, 0.1);
+            padding: 20px;
+            font-size: 17px;
+            color: #faf5ee;
+            border-top: 2px solid rgba(250, 245, 238, 0.2);
+            border-bottom: 2px solid rgba(250, 245, 238, 0.2);
+        }
+
+        tr td:first-child {
+            border-left: 2px solid rgba(250, 245, 238, 0.2);
+            border-radius: 15px 0 0 15px;
+        }
+
+        tr td:last-child {
+            border-right: 2px solid rgba(250, 245, 238, 0.2);
+            border-radius: 0 15px 15px 0;
+        }
+
+        .no-orders {
+            text-align: center;
+            font-size: 24px;
+            color: #faf5ee;
+            opacity: 0.8;
+            margin: 60px 0;
+        }
+
+        .back-btn {
+            display: block;
+            width: fit-content;
+            margin: 50px auto 0;
+            padding: 16px 60px;
+            background: transparent;
+            border: 3px solid #faf5ee;
+            border-radius: 60px;
+            color: #faf5ee;
+            font-size: 20px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.8s ease;
+        }
+
+        .back-btn:hover {
+            background: #faf5ee;
+            color: #1d503a;
+            transform: scale(1.08);
+            box-shadow: 0 0 60px rgba(250, 245, 238, 0.8);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 60px;
+            font-size: 15px;
+            color: #faf5ee;
+            opacity: 0.9;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        <h1 class="page-title">My Orders</h1>
+
+        <div class="orders-card">
+            {% if orders %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Watch</th>
+                            <th>Quantity</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td>#{{ order.id }}</td>
+                            <td>{{ order.product.name }}</td>
+                            <td>{{ order.quantity }}</td>
+                            <td>₹{{ order.total_amount }}</td>
+                            <td>
+                                <span style="padding: 8px 20px; border-radius: 30px; background: rgba(29, 180, 58, 0.3);">
+                                    {{ order.get_status_display }}
+                                </span>
+                            </td>
+                            <td>{{ order.ordered_date|date:"d M Y" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="no-orders">No orders yet. Start shopping to see your luxury collection here!</p>
+            {% endif %}
+
+            <a href="{% url 'home' %}" class="back-btn">Continue Shopping</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 Luxury Watch Store. All Rights Reserved.</p>
+        <p>Made with passion for timeless elegance</p>
+    </div>
+</body>
+</html>

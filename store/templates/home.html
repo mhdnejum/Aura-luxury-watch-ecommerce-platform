@@ -1,0 +1,786 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura - Luxury Watch Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #1d503a;
+            color: #faf5ee;
+            min-height: 100vh;
+            padding-top: 90px;
+        }
+
+        /* Hero Video */
+        .hero-video {
+            position: relative;
+            height: 100vh;
+            overflow: visible;
+        }
+
+        .hero-video video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #faf5ee;
+            text-align: center;
+            z-index: -1;
+        }
+
+        .hero-overlay h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 110px;
+            font-weight: 400;
+            letter-spacing: 18px;
+            margin-bottom: 28px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: elegantReveal 3.5s ease-out forwards;
+            animation-delay: 0.5s;
+        }
+
+        .hero-overlay p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 22px;           /* Reduced from 28px */
+            font-weight: 300;
+            letter-spacing: 1.5px;
+            line-height: 1.45;
+            max-width: 720px;
+            opacity: 0.92;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        @keyframes elegantReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+                letter-spacing: 10px;
+                text-shadow: 0 0 0 rgba(250, 245, 238, 0);
+            }
+            50% {
+                opacity: 0.5;
+                transform: translateY(0);
+                letter-spacing: 24px;
+                text-shadow: 0 0 40px rgba(250, 245, 238, 0.6),
+                             0 0 70px rgba(29, 209, 161, 0.2);
+            }
+            100% {
+                opacity: 1;
+                letter-spacing: 18px;
+                text-shadow: 0 0 20px rgba(250, 245, 238, 0.35);
+            }
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 60px;
+            font-size: 40px;
+            color: #faf5ee;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Responsive typography for better mobile experience */
+        @media (max-width: 1024px) {
+            .hero-overlay h1 {
+                font-size: 90px;
+                letter-spacing: 14px;
+            }
+            .hero-overlay p {
+                font-size: 20px;
+                max-width: 90%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-overlay {
+                padding: 0 15px;
+            }
+            .hero-overlay h1 {
+                font-size: 70px;
+                letter-spacing: 10px;
+                margin-bottom: 20px;
+            }
+            .hero-overlay p {
+                font-size: 18px;
+                margin-bottom: 50px;
+                max-width: 95%;
+            }
+            .scroll-down {
+                font-size: 32px;
+                bottom: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-overlay h1 {
+                font-size: 54px;
+                letter-spacing: 8px;
+            }
+            .hero-overlay p {
+                font-size: 17px;
+                letter-spacing: 1.2px;
+            }
+        }
+
+        /* ────────────────────────────────────────────────
+           The rest of your styles remain unchanged
+        ──────────────────────────────────────────────── */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #faf5ee;
+            padding: 20px 0;
+            z-index: 2000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.5s ease;
+        }
+
+        header.scrolled {
+            background: rgba(29, 80, 58, 0.98);
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.35);
+            padding: 15px 0;
+        }
+
+        .header-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .logo {
+            font-size: 34px;
+            font-weight: 700;
+            color: #1d503a;
+            transition: all 0.4s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 15px rgba(29, 80, 58, 0.4);
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 450px;
+            margin: 0 30px;
+        }
+
+        .search-bar form {
+            display: flex;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 14px 20px;
+            background: #1d503a;
+            border: 2px solid #1d503a;
+            border-radius: 40px 0 0 40px;
+            color: #faf5ee;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .search-bar input:focus {
+            border-color: #1dd1a1;
+            box-shadow: 0 0 20px rgba(29, 209, 161, 0.4);
+            transform: scale(1.02);
+        }
+
+        .search-bar button {
+            padding: 14px 30px;
+            background: #1d503a;
+            color: #faf5ee;
+            border: none;
+            border-radius: 0 40px 40px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .search-bar button:hover {
+            background: #1dd1a1;
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(29, 209, 161, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: #1d503a;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #1dd1a1;
+            transform: translateY(-3px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -8px;
+            left: 50%;
+            background: #1dd1a1;
+            transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .messages-container {
+            position: fixed;
+            top: 110px;
+            right: 30px;
+            z-index: 3000;
+            max-width: 400px;
+        }
+
+        .auto-dismiss-message {
+            background: rgba(29, 80, 58, 0.98);
+            color: #faf5ee;
+            padding: 20px 30px;
+            border-radius: 15px;
+            border: 2px solid #faf5ee;
+            box-shadow: 0 0 40px rgba(250, 245, 238, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 17px;
+            margin-bottom: 15px;
+            animation: slideIn 0.7s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(120%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 48px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            color: #faf5ee;
+            text-transform: uppercase;
+            transition: all 0.6s ease;
+        }
+
+        h1:hover {
+            text-shadow: 0 0 30px rgba(250, 245, 238, 0.6);
+        }
+
+        .filters {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .filter-btn {
+            display: inline-block;
+            padding: 12px 35px;
+            margin: 0 10px;
+            background: transparent;
+            border: 2px solid #faf5ee;
+            color: #faf5ee;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.6s ease;
+            cursor: pointer;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #faf5ee;
+            color: #1d503a;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(250, 245, 238, 0.4);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+
+        @media (max-width: 1100px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        .product-card {
+            position: relative;
+            background: rgba(29, 80, 58, 0.8);
+            border: 4px solid rgba(250, 245, 238, 0.3);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-25px);
+            box-shadow: 0 30px 60px rgba(250, 245, 238, 0.3);
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: all 0.8s ease;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.15);
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, rgba(29, 80, 58, 0.9), transparent);
+            pointer-events: none;
+        }
+
+        .product-info {
+            padding: 28px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #faf5ee;
+            letter-spacing: 1px;
+        }
+
+        .product-info p {
+            font-size: 15px;
+            margin-bottom: 18px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 22px;
+            color: #faf5ee;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 9px 25px;
+            background: transparent;
+            border: 2px solid #faf5ee;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+            color: #faf5ee;
+            position: relative;
+            overflow: hidden;
+            margin: 4px 6px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(250, 245, 238, 0.3), transparent);
+            transition: left 1s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            background: #faf5ee;
+            color: #1d503a;
+            box-shadow: 0 0 30px rgba(250, 245, 238, 0.7);
+            transform: translateY(-4px);
+        }
+
+        .view-all {
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .view-all-btn {
+            display: inline-block;
+            padding: 16px 60px;
+            background: transparent;
+            border: 3px solid #faf5ee;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #faf5ee;
+            transition: all 0.8s ease;
+        }
+
+        .view-all-btn:hover {
+            background: #faf5ee;
+            color: #1d503a;
+            transform: scale(1.08);
+            box-shadow: 0 0 45px rgba(250, 245, 238, 0.6);
+        }
+
+        .footer {
+            margin-top: 100px;
+            text-align: center;
+            padding: 40px;
+            font-size: 15px;
+            color: #faf5ee;
+            border-top: 1px solid rgba(250, 245, 238, 0.2);
+            transition: all 0.6s ease;
+        }
+
+        .footer:hover {
+            background: rgba(250, 245, 238, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero-video" id="hero">
+        <video autoplay muted loop playsinline>
+            <source src="{% static 'video/6230465-hd_1920_1080_24fps.mp4' %}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay">
+            <h1>AURA</h1>
+            <p>TIMELESS LUXURY • ETERNAL CRAFTSMANSHIP</p>
+            <div class="scroll-down">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <header id="navbar">
+        <div class="header-container">
+            <div class="logo">AURA</div>
+
+            <div class="search-bar">
+                <form id="searchForm">
+                    <input type="text" name="q" placeholder="Search luxury watches..." value="{{ request.GET.q }}">
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </form>
+            </div>
+
+            <div class="nav-links">
+                <a href="#hero" class="home-link">Home</a>
+                <a href="#products" class="shop-link">Shop</a>
+                <a href="{% url 'view_cart' %}">Cart</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'my_orders' %}">Orders</a>
+                    <a href="{% url 'logout' %}">Logout ({{ user.username }})</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'register' %}">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="auto-dismiss-message">
+            <i class="fas fa-check-circle" style="font-size: 28px; color: #1dd1a1;"></i>
+            <span>{{ message }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="main-content" id="products">
+        <h1>Luxury Watch Collection</h1>
+
+        <div class="filters">
+            <button class="filter-btn {% if not request.GET.category %}active{% endif %}" data-category="all">All</button>
+            <button class="filter-btn {% if request.GET.category == 'men' %}active{% endif %}" data-category="men">Men</button>
+            <button class="filter-btn {% if request.GET.category == 'women' %}active{% endif %}" data-category="women">Women</button>
+        </div>
+
+        <div class="product-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% endif %}
+                    <div class="image-overlay"></div>
+                </div>
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.brand.name }} • {{ product.category.name }}</p>
+                    <div class="price">₹{{ product.get_price }}</div>
+                    <a href="{% url 'product_detail' product.id %}" class="btn">View Details</a>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'add_cart' product.id %}" class="btn">Add to Cart</a>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn">Login to Buy</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center" style="grid-column: 1 / -1; font-size: 28px; margin-top: 80px;">
+                No watches found.
+            </p>
+            {% endfor %}
+        </div>
+
+        {% if products|length > 6 %}
+        <div class="view-all">
+            <a href="{% url 'home' %}" class="view-all-btn">Explore All Watches</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="footer">
+        <p>© 2025 Luxury Watch Store. All Rights Reserved.</p>
+        <p>Made with passion for timeless elegance</p>
+    </div>
+
+    <!-- Scripts remain unchanged -->
+    <script>
+        // ... (your existing scripts for filter, search, messages, navbar scroll) ...
+    </script>
+
+    <!-- You can keep all your script blocks exactly as they were -->
+    <!-- AJAX FILTER SCRIPT -->
+    <script>
+        function filterProducts(category) {
+            const grid = document.querySelector('.product-grid');
+            grid.innerHTML = '<p style="text-align:center; font-size:28px; margin-top:80px; color:#faf5ee;">Loading...</p>';
+
+            let url = `{% url 'home' %}?category=${category}`;
+            const currentSearch = new URLSearchParams(window.location.search).get('q');
+            if (currentSearch) {
+                url += `&q=${encodeURIComponent(currentSearch)}`;
+            }
+
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+
+                    const newGrid = doc.querySelector('.product-grid');
+                    const newFilters = doc.querySelector('.filters');
+
+                    if (newGrid) grid.innerHTML = newGrid.innerHTML;
+                    if (newFilters) document.querySelector('.filters').innerHTML = newFilters.innerHTML;
+
+                    document.querySelectorAll('.filter-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                        if (btn.dataset.category === category) {
+                            btn.classList.add('active');
+                        }
+                    });
+
+                    history.pushState({}, '', url);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    grid.innerHTML = '<p style="text-align:center; font-size:28px; margin-top:80px; color:red;">Error loading products.</p>';
+                });
+        }
+
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('.filter-btn');
+            if (btn) {
+                const category = btn.dataset.category;
+                if (category) {
+                    filterProducts(category);
+                }
+            }
+        });
+    </script>
+
+    <!-- AJAX SEARCH -->
+    <script>
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const grid = document.querySelector('.product-grid');
+            grid.innerHTML = '<p style="text-align:center; font-size:28px; margin-top:80px; color:#faf5ee;">Searching...</p>';
+
+            const query = this.querySelector('input[name="q"]').value;
+            let url = `{% url 'home' %}?q=${encodeURIComponent(query)}`;
+
+            const currentCategory = new URLSearchParams(window.location.search).get('category');
+            if (currentCategory) {
+                url += `&category=${currentCategory}`;
+            }
+
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+
+                    const newGrid = doc.querySelector('.product-grid');
+                    const newFilters = doc.querySelector('.filters');
+
+                    if (newGrid) grid.innerHTML = newGrid.innerHTML;
+                    if (newFilters) document.querySelector('.filters').innerHTML = newFilters.innerHTML;
+
+                    history.pushState({}, '', url);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    grid.innerHTML = '<p style="text-align:center; font-size:28px; margin-top:80px; color:red;">Error searching.</p>';
+                });
+        });
+    </script>
+
+    <!-- Auto-dismiss messages -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const messages = document.querySelectorAll('.auto-dismiss-message');
+
+            messages.forEach(message => {
+                const text = message.textContent.toLowerCase();
+                if (text.includes('success') ||
+                    text.includes('added') ||
+                    text.includes('cart') ||
+                    text.includes('successfully')) {
+
+                    setTimeout(() => {
+                        message.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                        message.style.opacity = '0';
+                        message.style.transform = 'translateX(100%)';
+
+                        setTimeout(() => {
+                            message.remove();
+                        }, 800);
+                    }, 3000);
+                }
+            });
+        });
+    </script>
+
+    <!-- Navbar scroll behavior -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.getElementById('navbar');
+
+            window.addEventListener('scroll', function() {
+                const scrollPosition = window.scrollY;
+                const maxScroll = 400;
+                const opacity = Math.min(scrollPosition / maxScroll, 1);
+
+                navbar.style.background = `rgba(250, 245, 238, ${1 - opacity * 0.3})`;
+                navbar.style.boxShadow = `0 4px ${20 + opacity * 10}px rgba(0, 0, 0, ${0.15 + opacity * 0.15})`;
+            });
+
+            document.querySelectorAll('.home-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelector('#hero').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            document.querySelectorAll('.shop-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelector('#products').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

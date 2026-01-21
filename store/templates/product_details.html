@@ -1,0 +1,195 @@
+<!-- store/templates/store/product_detail.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} - Aura</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, #162b20 0%, #1d503a 50%, #0f2419 100%);
+            color: #faf5ee;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 60px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .product-image {
+            flex: 1;
+            min-width: 400px;
+            text-align: center;
+            cursor: zoom-in; /* Hint to user */
+        }
+
+        .product-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            border: 4px solid #faf5ee;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .product-image img:hover {
+            transform: scale(1.02);
+        }
+
+        .product-info {
+            flex: 1;
+            min-width: 400px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 30px;
+            border: 4px solid #faf5ee;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .product-info h1 {
+            font-size: 48px;
+            color: #1d503a;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 36px;
+            color: #1d503a;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .description {
+            font-size: 18px;
+            color: #333;
+            line-height: 1.8;
+            margin: 30px 0;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            height: 60px;
+            background: transparent;
+            border: 3px solid #1d503a;
+            border-radius: 50px;
+            color: #1d503a;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.8s ease;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #1d503a;
+            color: #faf5ee;
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(29, 80, 58, 0.8);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 40px;
+            color: #1d503a;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ZOOM MODAL */
+        .zoom-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+        }
+
+        .zoom-modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 15px;
+            box-shadow: 0 0 60px rgba(250, 245, 238, 0.6);
+        }
+
+        .zoom-modal.active {
+            display: flex;
+        }
+
+        .hint {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 15px;
+            color: #faf5ee;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="product-image" id="zoom-trigger">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" id="zoom-img">
+            <p class="hint">Click image to zoom • ESC or click to close</p>
+        </div>
+        <div class="product-info">
+            <h1>{{ product.name }}</h1>
+            <div class="price">₹{{ product.price }}</div>
+            <p class="description">{{ product.description }}</p>
+
+            <form method="post" action="{% url 'add_cart' product.id %}">
+                {% csrf_token %}
+                <button type="submit" class="add-to-cart-btn">
+                    <span>Add to Cart</span>
+                </button>
+            </form>
+
+            <a href="{% url 'home' %}" class="back-link">← Back to Collection</a>
+        </div>
+    </div>
+
+    <!-- ZOOM MODAL -->
+    <div class="zoom-modal" id="zoom-modal">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+    </div>
+
+    <script>
+        const trigger = document.getElementById('zoom-trigger');
+        const modal = document.getElementById('zoom-modal');
+        const modalImg = modal.querySelector('img');
+
+        trigger.addEventListener('click', () => {
+            modal.classList.add('active');
+        });
+
+        modal.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                modal.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
